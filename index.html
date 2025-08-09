@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DealBridge - Business Acquisition Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .design-system {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .color-palette {
+            display: flex;
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .color-swatch {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            display: flex;
+            align-items: end;
+            padding: 8px;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .primary { background: #3b82f6; }
+        .secondary { background: #10b981; }
+        .accent { background: #f59e0b; }
+        .neutral { background: #64748b; }
+        .surface { background: #f1f5f9; color: #64748b; }
+
+        .mockup-section {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 24px 32px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .mockup-content {
+            padding: 32px;
+        }
+
+        .screen {
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .screen-header {
+            background: #f8fafc;
+            padding: 12px 20px;
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: 600;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .screen-body {
+            background: white;
+            min-height: 500px;
+            position: relative;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #f1f5f9;
+            color: #3b82f6;
+        }
+
+        .nav-link.active {
+            background: #3b82f6;
+            color: white;
+        }
+
+        /* Onboarding */
+        .onboarding-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .progress-bar {
+            background: #f1f5f9;
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 32px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #3b82f6, #10b981);
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .form-step {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .step-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .step-subtitle {
+            color: #64748b;
+            font-size: 16px;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .checkbox-item:hover {
+            background: #f1f5f9;
+        }
+
+        .checkbox-item.selected {
+            background: #dbeafe;
+            border: 2px solid #3b82f6;
+        }
+
+        /* Profile Cards */
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            padding: 24px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: #3b82f6;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 24px;
+            margin-right: 16px;
+        }
+
+        .profile-info h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-info p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #3b82f6;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .profile-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            padding: 6px 12px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        /* Deal Flow */
+        .deal-timeline {
+            padding: 24px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e2e8f0;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 32px;
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 24px;
+            width: 12px;
+            height: 12px;
+            background: #3b82f6;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #3b82f6;
+        }
+
+        .timeline-item.completed::before {
+            background: #10b981;
+            box-shadow: 0 0 0 2px #10b981;
+        }
+
+        .timeline-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .timeline-description {
+            color: #64748b;
+            margin-bottom: 16px;
+        }
+
+        .ai-assistant {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 16px;
+        }
+
+        .ai-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .document-analyzer {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            margin: 24px 0;
+        }
+
+        .upload-icon {
+            width: 48px;
+            height: 48px;
+            background: #3b82f6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            color: white;
+            font-size: 24px;
+        }
+
+        .match-notification {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .notification-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .screen-variants {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .profiles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Design System Overview -->
+        <div class="design-system">
+            <h1>DealBridge - Business Acquisition Platform</h1>
+            <p style="margin: 16px 0; color: #64748b; font-size: 18px;">
+                A modern, approachable platform connecting business buyers and sellers with AI-powered deal facilitation
+            </p>
+            
+            <h3>Design Language</h3>
+            <div class="color-palette">
+                <div class="color-swatch primary">#3b82f6<br>Primary</div>
+                <div class="color-swatch secondary">#10b981<br>Success</div>
+                <div class="color-swatch accent">#f59e0b<br>AI/Alert</div>
+                <div class="color-swatch neutral">#64748b<br>Text</div>
+                <div class="color-swatch surface">#f1f5f9<br>Surface</div>
+            </div>
+            
+            <p style="color: #64748b;">
+                <strong>Design Principles:</strong> Approachable, trustworthy, efficient. Reduces anxiety through clear information hierarchy and guided workflows.
+            </p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="mockup-section">
+            <div class="section-header">Global Navigation</div>
+            <div class="mockup-content">
+                <div class="screen">
+                    <div class="screen-header">Platform Navigation - Seller View</div>
+                    <div class="screen-body">
+                        <div class="nav-bar">
+                            <div class="logo">DealBridge</div>
+                            <div class="nav-links">
+                                <a href="#" class="nav-link active">Browse Buyers</a>
+                                <a href="#" class="nav-link">My Matches</a>
+                                <a href="#" class="nav-link">Active Deals</a>
+                                <a href="#" class="nav-link">Analytics</a>
+                                <a href="#" class="nav-link">Profile</a>
+                                <a href="#" class="nav-link">Settings</a>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="width: 32px; height: 32px; background: linear-gradient(135deg, #3b82f6, #10b981); border-radius: 50%;"></div>
+                                <span style="font-weight: 600;">Sarah Chen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Onboarding Flow -->
+        <div class="mockup-section">
+            <div class="section-header">Onboarding Experience</div>
+            <div class="mockup-content">
+                <div class="grid-2">
+                    <!-- Seller Onboarding -->
+                    <div class="screen">
+                        <div class="screen-header">Seller Onboarding - Step 3 of 5</div>
+                        <div class="screen-body">
+                            <div class="onboarding-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 60%;"></div>
+                                </div>
+                                
+                                <div class="form-step">
+                                    <div class="step-title">Tell us about your business</div>
+                                    <div class="step-subtitle">This helps us match you with the right buyers</div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Business Name</label>
+                                        <input type="text" class="form-input" placeholder="Enter your business name" value="TechFlow Solutions">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Industry</label>
+                                        <div class="checkbox-group">
+                                            <div class="checkbox-item selected">
+                                                <span>SaaS/Technology</span>
+                                            </div>
+                                            <div class="checkbox-item">
+                                                <span>E-commerce</span>
+                                            </div>
+                                            <div class="checkbox-item">
+                                                <span>Manufacturing</span>
+                                            </div>
+                                            <div class="checkbox-item">
+                                                <span>Healthcare</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Annual Revenue Range</label>
+                                        <select class="form-input">
+                                            <option>$1M - $5M</option>
+                                            <option>$5M - $10M</option>
+                                            <option>$10M - $25M</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <button class="btn btn-primary" style="width: 100%; margin-top: 24px;">Continue</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Buyer Onboarding -->
+                    <div class="screen">
+                        <div class="screen-header">Buyer Onboarding - Step 2 of 4</div>
+                        <div class="screen-body">
+                            <div class="onboarding-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 50%;"></div>
+                                </div>
+                                
+                                <div class="form-step">
+                                    <div class="step-title">Investment Preferences</div>
+                                    <div class="step-subtitle">Help us find businesses that match your criteria</div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Investment Range</label>
+                                        <div style="display: flex; gap: 16px;">
+                                            <input type="text" class="form-input" placeholder="Min" value="$2M">
+                                            <input type="text" class="form-input" placeholder="Max" value="$15M">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Preferred Industries</label>
+                                        <div class="checkbox-group">
+                                            <div class="checkbox-item selected">
+                                                <span>Technology</span>
+                                            </div>
+                                            <div class="checkbox-item selected">
+                                                <span>Healthcare</span>
+                                            </div>
+                                            <div class="checkbox-item">
+                                                <span>Finance</span>
+                                            </div>
+                                            <div class="checkbox-item">
+                                                <span>Real Estate</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Geographic Focus</label>
+                                        <input type="text" class="form-input" placeholder="North America, Europe..." value="North America">
+                                    </div>
+                                    
+                                    <button class="btn btn-primary" style="width: 100%; margin-top: 24px;">Continue</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buyer Profiles -->
+        <div class="mockup-section">
+            <div class="section-header">Buyer Discovery - Seller's View</div>
+            <div class="mockup-content">
+                <div class="screen">
+                    <div class="screen-header">Browse Potential Buyers</div>
+                    <div class="screen-body">
+                        <div style="padding: 24px; border-bottom: 1px solid #e2e8f0;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <h2 style="font-size: 24px; font-weight: 700;">42 Buyers Match Your Business</h2>
+                                <div style="display: flex; gap: 12px;">
+                                    <button class="btn btn-secondary">Filters</button>
+                                    <button class="btn btn-secondary">Sort</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="profiles-grid">
+                            <!-- Featured Buyer Card -->
+                            <div class="profile-card" style="border: 2px solid #f59e0b; position: relative;">
+                                <div style="position: absolute; top: -1px; right: -1px; background: #f59e0b; color: white; padding: 4px 12px; border-radius: 0 16px 0 16px; font-size: 12px; font-weight: 600;">PREMIUM MATCH</div>
+                                <div class="profile-header">
+                                    <div class="profile-avatar">MC</div>
+                                    <div class="profile-info">
+                                        <h3>Marcus Capital</h3>
+                                        <p>Private Equity • Series C+</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="profile-stats">
+                                    <div class="stat">
+                                        <div class="stat-value">$50M</div>
+                                        <div class="stat-label">Budget</div>
+                                    </div>
+                                    <div class="stat">
+                                        <div class="stat-value">98%</div>
+                                        <div class="stat-label">Match Score</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="profile-tags">
+                                    <span class="tag">SaaS Focused</span>
+                                    <span class="tag">Fast Decision</span>
+                                    <span class="tag">Post-Acquisition Support</span>
+                                </div>
+                                
+                                <p style="color: #64748b; font-size: 14px; margin-bottom: 20px;">
+                                    Specializes in B2B SaaS acquisitions $5M-$50M. Average 45-day close timeline.
+                                </p>
+                                
+                                <div class="profile-actions">
+                                    <button class="btn btn-primary">Connect</button>
+                                    <button class="btn btn-secondary">View Full Profile</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Regular Buyer Cards -->
+                            <div class="profile-card">
+                                <div class="profile-header">
+                                    <div class="profile-avatar">TR</div>
+                                    <div class="profile-info">
+                                        <h3>TechRise Ventures</h3>
+                                        <p>Venture Capital • Growth Stage</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="profile-stats">
+                                    <div class="stat">
+                                        <div class="stat-value">$25M</div>
+                                        <div class="stat-label">Budget</div>
+                                    </div>
+                                    <div class="stat">
+                                        <div class="stat-value">87%</div>
+                                        <div class="stat-label">Match Score</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="profile-tags">
+                                    <span class="tag">Tech Focus</span>
+                                    <span class="tag">Strategic Buyer</span>
+                                </div>
+                                
+                                <p style="color: #64748b; font-size: 14px; margin-bottom: 20px;">
+                                    Growth-focused VC with portfolio of 50+ tech companies. Strategic guidance included.
+                                </p>
+                                
+                                <div class="profile-actions">
+                                    <button class="btn btn-primary">Connect</button>
+                                    <button class="btn btn-secondary">View Profile</button>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-card">
+                                <div class="profile-header">
+                                    <div class="profile-avatar">IE</div>
+                                    <div class="profile-info">
+                                        <h3>Innovation Equity</h3>
+                                        <p>Private Equity • Mid-Market</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="profile-stats">
+                                    <div class="stat">
+                                        <div class="stat-value">$15M</div>
+                                        <div class="stat-label">Budget</div>
+                                    </div>
+                                    <div class="stat">
+                                        <div class="stat-value">79%</div>
+                                        <div class="stat-label">Match Score</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="profile-tags">
+                                    <span class="tag">B2B Focus</span>
+                                    <span class="tag">Operational Support</span>
+                                </div>
+                                
+                                <p style="color: #64748b; font-size: 14px; margin-bottom: 20px;">
+                                    Mid-market specialist with strong operational improvement track record.
+                                </p>
+                                
+                                <div class="profile-actions">
+                                    <button class="btn btn-primary">Connect</button>
+                                    <button class="btn btn-secondary">View Profile</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Match & Deal Flow -->
+        <div class="mockup-section">
+            <div class="section-header">AI-Powered Deal Management</div>
+            <div class="mockup-content">
+                <div class="screen">
+                    <div class="screen-header">Active Deal: TechFlow Solutions ↔ Marcus Capital</div>
+                    <div class="screen-body">
+                        <div class="match-notification">
+                            <div class="notification-title">🎉 You have a match!</div>
+                            <p>Marcus Capital is interested in TechFlow Solutions. Deal process initiated.</p>
+                        </div>
+                        
+                        <div class="deal-timeline">
+                            <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 24px;">Deal Progress</h3>
+                            
+                            <div class="timeline">
+                                <div class="timeline-item completed">
+                                    <div class="timeline-title">✅ Initial Match</div>
+                                    <div class="timeline-description">Both parties expressed mutual interest</div>
+                                    <div style="font-size: 12px; color: #64748b;">Completed 3 days ago</div>
+                                </div>
+                                
+                                <div class="timeline-item completed">
+                                    <div class="timeline-title">✅ NDA Signed</div>
+                                    <div class="timeline-description">Non-disclosure agreement executed by both parties</div>
+                                    <div style="font-size: 12px; color: #64748b;">Completed 2 days ago</div>
+                                    
+                                    <div class="ai-assistant">
+                                        <div class="ai-title">
+                                            🤖 AI Assistant
+                                        </div>
+                                        <p style="font-size: 14px;">Automatically generated and customized NDA based on deal parameters. Saved 5-7 days typically needed for legal review.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="timeline-item" style="border-left: 3px solid #3b82f6;">
+                                    <div class="timeline-title">📄 Due Diligence</div>
+                                    <div class="timeline-description">Document review and financial analysis phase</div>
+                                    <div style="font-size: 12px; color: #64748b;">In Progress • Started yesterday</div>
+                                    
+                                    <div class="document-analyzer">
+                                        <div class="upload-icon">📁</div>
+                                        <h4 style="margin-bottom: 8px;">AI Document Analyzer</h4>
+                                        <p style="color: #64748b; margin-bottom: 16px;">Upload financial documents for instant analysis and risk assessment</p>
+                                        
+                                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;">
+                                            <div style="background: white; padding: 16px; border-radius: 8px; text-align: left;">
+                                                <div style="color: #10b981; font-weight: 600; margin-bottom: 4px;">✅ P&L Statements</div>
+                                                <div style="font-size: 12px; color: #64748b;">3 years analyzed</div>
+                                            </div>
+                                            <div style="background: white; padding: 16px; border-radius: 8px; text-align: left;">
+                                                <div style="color: #10b981; font-weight: 600; margin-bottom: 4px;">✅ Tax Returns</div>
+                                                <div style="font-size: 12px; color: #64748b;">Verified & summarized</div>
+                                            </div>
+                                        </div>
+                                        
+                                        <button class="btn btn-primary" style="margin-top: 16px;">View AI Analysis Report</button>
+                                    </div>
+                                    
+                                    <div class="ai-assistant" style="margin-top: 16px;">
+                                        <div class="ai-title">
+                                            🤖 AI Insights
+                                        </div>
+                                        <p style="font-size: 14px;">Revenue growth rate: 34% YoY • Cash flow positive • Low risk assessment • Recommended valuation range: $8.2M - $12.5M</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="timeline-item" style="opacity: 0.6;">
+                                    <div class="timeline-title">💰 Valuation & Terms</div>
+                                    <div class="timeline-description">Price negotiation and deal structure</div>
+                                    <div style="font-size: 12px; color: #64748b;">Pending due diligence completion</div>
+                                </div>
+                                
+                                <div class="timeline-item" style="opacity: 0.6;">
+                                    <div class="timeline-title">📋 Final Agreement</div>
+                                    <div class="timeline-description">Purchase agreement and closing</div>
+                                    <div style="font-size: 12px; color: #64748b;">Estimated 2-3 weeks</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Screens -->
+        <div class="mockup-section">
+            <div class="section-header">Additional Platform Features</div>
+            <div class="mockup-content">
+                <div class="screen-variants">
+                    <!-- Expanded Buyer Profile -->
+                    <div class="screen">
+                        <div class="screen-header">Buyer Profile - Detailed View</div>
+                        <div class="screen-body" style="padding: 24px;">
+                            <div style="display: flex; align-items: center; margin-bottom: 32px;">
+                                <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #3b82f6, #10b981); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 32px; margin-right: 24px;">MC</div>
+                                <div>
+                                    <h2 style="font-size: 28px; font-weight: 700; margin-bottom: 8px;">Marcus Capital</h2>
+                                    <p style="color: #64748b; font-size: 16px;">Private Equity • Founded 2018</p>
+                                    <div style="display: flex; gap: 8px; margin-top: 8px;">
+                                        <span class="tag">98% Match</span>
+                                        <span class="tag">Verified Buyer</span>
+                                        <span class="tag">Fast Decision</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-bottom: 32px;">
+                                <div class="stat" style="padding: 20px;">
+                                    <div class="stat-value">$500M</div>
+                                    <div class="stat-label">Assets Under Management</div>
+                                </div>
+                                <div class="stat" style="padding: 20px;">
+                                    <div class="stat-value">23</div>
+                                    <div class="stat-label">Portfolio Companies</div>
+                                </div>
+                                <div class="stat" style="padding: 20px;">
+                                    <div class="stat-value">45 days</div>
+                                    <div class="stat-label">Avg. Close Time</div>
+                                </div>
+                            </div>
+                            
+                            <div style="background: #f8fafc; padding: 24px; border-radius: 12px; margin-bottom: 24px;">
+                                <h4 style="font-weight: 600; margin-bottom: 12px;">Investment Focus</h4>
+                                <p style="color: #64748b; line-height: 1.6;">
+                                    Marcus Capital specializes in B2B SaaS acquisitions between $5M-$50M. We focus on profitable, growing companies with strong recurring revenue models. Our team provides operational expertise and strategic guidance to accelerate growth post-acquisition.
+                                </p>
+                            </div>
+                            
+                            <div style="margin-bottom: 24px;">
+                                <h4 style="font-weight: 600; margin-bottom: 16px;">Recent Acquisitions</h4>
+                                <div style="display: flex; flex-direction: column; gap: 12px;">
+                                    <div style="display: flex; justify-content: between; padding: 16px; background: white; border-radius: 8px; border: 1px solid #e2e8f0;">
+                                        <div>
+                                            <div style="font-weight: 600;">CloudSync Pro</div>
+                                            <div style="font-size: 14px; color: #64748b;">Data Integration SaaS • $12M</div>
+                                        </div>
+                                        <div style="font-size: 12px; color: #64748b;">3 months ago</div>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; padding: 16px; background: white; border-radius: 8px; border: 1px solid #e2e8f0;">
+                                        <div>
+                                            <div style="font-weight: 600;">Analytics Hub</div>
+                                            <div style="font-size: 14px; color: #64748b;">Business Intelligence • $8.5M</div>
+                                        </div>
+                                        <div style="font-size: 12px; color: #64748b;">6 months ago</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; gap: 12px;">
+                                <button class="btn btn-primary" style="flex: 1;">Send Connection Request</button>
+                                <button class="btn btn-secondary">Save Profile</button>
+                                <button class="btn btn-secondary">Share</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- AI-Powered Dashboard -->
+                    <div class="screen">
+                        <div class="screen-header">AI Deal Intelligence Dashboard</div>
+                        <div class="screen-body" style="padding: 24px;">
+                            <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 24px;">Smart Insights for TechFlow Solutions</h3>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+                                <div style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); padding: 24px; border-radius: 12px;">
+                                    <h4 style="color: #1d4ed8; font-weight: 600; margin-bottom: 8px;">Market Valuation</h4>
+                                    <div style="font-size: 28px; font-weight: 700; color: #1d4ed8; margin-bottom: 8px;">$9.8M</div>
+                                    <p style="font-size: 14px; color: #1d4ed8;">Based on comparable sales</p>
+                                </div>
+                                
+                                <div style="background: linear-gradient(135deg, #d1fae5, #a7f3d0); padding: 24px; border-radius: 12px;">
+                                    <h4 style="color: #065f46; font-weight: 600; margin-bottom: 8px;">Deal Probability</h4>
+                                    <div style="font-size: 28px; font-weight: 700; color: #065f46; margin-bottom: 8px;">87%</div>
+                                    <p style="font-size: 14px; color: #065f46;">High likelihood of success</p>
+                                </div>
+                            </div>
+                            
+                            <div style="background: #f8fafc; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+                                <h4 style="font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                                    🤖 AI Recommendations
+                                </h4>
+                                <div style="display: flex; flex-direction: column; gap: 16px;">
+                                    <div style="display: flex; align-items: start; gap: 12px;">
+                                        <div style="width: 8px; height: 8px; background: #10b981; border-radius: 50%; margin-top: 8px;"></div>
+                                        <div>
+                                            <div style="font-weight: 600; margin-bottom: 4px;">Highlight recurring revenue growth</div>
+                                            <div style="font-size: 14px; color: #64748b;">Your 45% ARR growth rate is above industry average. This is a key selling point.</div>
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; align-items: start; gap: 12px;">
+                                        <div style="width: 8px; height: 8px; background: #f59e0b; border-radius: 50%; margin-top: 8px;"></div>
+                                        <div>
+                                            <div style="font-weight: 600; margin-bottom: 4px;">Prepare customer concentration data</div>
+                                            <div style="font-size: 14px; color: #64748b;">Buyers typically ask about top customer percentages. Have this ready.</div>
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; align-items: start; gap: 12px;">
+                                        <div style="width: 8px; height: 8px; background: #3b82f6; border-radius: 50%; margin-top: 8px;"></div>
+                                        <div>
+                                            <div style="font-weight: 600; margin-bottom: 4px;">Consider strategic timing</div>
+                                            <div style="font-size: 14px; color: #64748b;">Q4 historically shows 23% higher acquisition premiums in your sector.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px;">
+                                <h4 style="font-weight: 600; margin-bottom: 16px;">Document Checklist</h4>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="color: #10b981;">✅</span>
+                                        <span style="font-size: 14px;">Financial Statements</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="color: #10b981;">✅</span>
+                                        <span style="font-size: 14px;">Tax Returns</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="color: #f59e0b;">⏳</span>
+                                        <span style="font-size: 14px;">Customer Contracts</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="color: #ef4444;">❌</span>
+                                        <span style="font-size: 14px;">IP Documentation</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile Experience -->
+                    <div class="screen" style="max-width: 375px; margin: 0 auto;">
+                        <div class="screen-header">Mobile Experience - Deal Progress</div>
+                        <div class="screen-body" style="padding: 16px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                                <div style="font-size: 20px;">←</div>
+                                <div style="font-weight: 600;">Active Deal</div>
+                                <div style="font-size: 20px;">⋮</div>
+                            </div>
+                            
+                            <div style="text-align: center; margin-bottom: 24px;">
+                                <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #3b82f6, #10b981); border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 24px;">MC</div>
+                                <h3 style="font-weight: 700; margin-bottom: 4px;">Marcus Capital</h3>
+                                <p style="color: #64748b; font-size: 14px;">Deal value: $9.8M</p>
+                            </div>
+                            
+                            <div style="background: #f8fafc; border-radius: 12px; padding: 16px; margin-bottom: 24px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                                    <span style="font-weight: 600;">Progress</span>
+                                    <span style="color: #3b82f6; font-weight: 600;">Step 3 of 5</span>
+                                </div>
+                                <div style="background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden;">
+                                    <div style="background: linear-gradient(90deg, #3b82f6, #10b981); width: 60%; height: 100%;"></div>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-bottom: 24px;">
+                                <h4 style="font-weight: 600; margin-bottom: 12px;">Next Actions</h4>
+                                <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div>
+                                            <div style="font-weight: 600; margin-bottom: 4px;">Upload IP Documents</div>
+                                            <div style="font-size: 14px; color: #64748b;">Required for due diligence</div>
+                                        </div>
+                                        <div style="background: #3b82f6; color: white; padding: 6px 12px; border-radius: 16px; font-size: 12px; font-weight: 600;">Upload</div>
+                                    </div>
+                                </div>
+                                
+                                <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div>
+                                            <div style="font-weight: 600; margin-bottom: 4px;">Review AI Analysis</div>
+                                            <div style="font-size: 14px; color: #64748b;">Financial summary ready</div>
+                                        </div>
+                                        <div style="background: #10b981; color: white; padding: 6px 12px; border-radius: 16px; font-size: 12px; font-weight: 600;">View</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-primary" style="width: 100%;">Message Buyer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Design Notes -->
+        <div class="design-system">
+            <h2>Key UX/UI Design Decisions</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 24px;">
+                <div>
+                    <h4 style="color: #3b82f6; margin-bottom: 12px;">🎯 Approachable Design</h4>
+                    <ul style="color: #64748b; line-height: 1.8;">
+                        <li>Soft, rounded corners reduce anxiety</li>
+                        <li>Gradient accents add warmth</li>
+                        <li>Clear visual hierarchy guides users</li>
+                        <li>Progress indicators provide reassurance</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="color: #10b981; margin-bottom: 12px;">⚡ Friction Reduction</h4>
+                    <ul style="color: #64748b; line-height: 1.8;">
+                        <li>AI document analysis saves weeks</li>
+                        <li>Smart matching reduces search time</li>
+                        <li>Guided workflows prevent missed steps</li>
+                        <li>Real-time progress tracking</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="color: #f59e0b; margin-bottom: 12px;">🤖 AI Integration</h4>
+                    <ul style="color: #64748b; line-height: 1.8;">
+                        <li>Financial document summarization</li>
+                        <li>Deal probability scoring</li>
+                        <li>Market valuation insights</li>
+                        <li>Personalized recommendations</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="color: #8b5cf6; margin-bottom: 12px;">📱 Mobile-First</h4>
+                    <ul style="color: #64748b; line-height: 1.8;">
+                        <li>Responsive design for all screens</li>
+                        <li>Touch-friendly interactions</li>
+                        <li>Simplified mobile workflows</li>
+                        <li>Quick actions for busy executives</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="background: #f8fafc; padding: 24px; border-radius: 12px; margin-top: 32px;">
+                <h4 style="margin-bottom: 16px;">💡 Innovation Highlights</h4>
+                <p style="color: #64748b; line-height: 1.8; margin-bottom: 16px;">
+                    <strong>Seller-First Approach:</strong> Unlike traditional platforms, sellers initiate contact, giving them control over timing and buyer selection.
+                </p>
+                <p style="color: #64748b; line-height: 1.8; margin-bottom: 16px;">
+                    <strong>AI-Powered Due Diligence:</strong> Automated document analysis and risk assessment reduces typical 4-6 week DD timeline to days.
+                </p>
+                <p style="color: #64748b; line-height: 1.8;">
+                    <strong>Guided Deal Process:</strong> Step-by-step workflows with AI insights maximize deal completion rates by addressing common friction points.
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
